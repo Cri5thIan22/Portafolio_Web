@@ -1,0 +1,86 @@
+.style-switch{
+    position: fixed;
+    top: 10px;
+    right: -200px;
+    padding: 15px;
+    width: 200px;
+    border: 1px solid var(--bg-black-50);
+    background: var(--bg-black-100);
+    z-index: 111111;
+    border-radius: 10px;
+    transition: all 1s ease-in-out;
+}
+
+.style-switch.open{
+    transform: translateX(-220px);
+}
+
+.style-switch .s-icon{
+    position: absolute;
+    width: 35px;
+    height: 30px;
+    text-align: center;
+    top: 10px;
+    font-size: 20px;
+    background: var(--bg-black-100);
+    color: var(--text-black-900);
+    right: 100%;
+    border: 1px solid var(--bg-black-50);
+    margin-right: 25px;
+    cursor: pointer;
+    transition: all .3s ease-in-out;
+    border-radius: 50%;
+}
+
+.style-switch .s-icon i{
+    line-height: 10px;
+}
+
+.style-switch .style-switch-toggler{
+    top: 0;
+}
+
+.style-switch .day-nigth{
+    top: 40px;
+}
+
+.style-switch h4{
+    margin: 0 0 10px;
+    color: var(--text-black-900);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.style-switch .colores{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.style-switch .colores span{
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid var(--text-black-900);
+}
+
+.style-switch .colores .color-1{
+    background: #ff0f42;
+}
+
+.style-switch .colores .color-2{
+    background: #ff8f16;
+}
+
+.style-switch .colores .color-3{
+    background: #95a91c;
+}
+
+.style-switch .colores .color-4{
+    background: #00dcff;
+}
+
+.style-switch .colores .color-5{
+    background: #e7afff;
+}
