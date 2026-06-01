@@ -624,6 +624,9 @@ h3.profesion{
     color: var(--skin-color);
 }
 
+.link-portafolio a{
+    color: var(--skin-color);
+}
 /* SERVICIOS */
 
 .servicios .container{
