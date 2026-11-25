@@ -1,0 +1,539 @@
+/* ==========================================================================
+   tecnologia.css - Aspecto tecnológico: fotos, escena y efectos
+   ========================================================================== */
+
+/* --- 1. Fotos teñidas y pseudo-elementos de sección --- */
+.inicio,
+.contactos,
+#Experiencia {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.inicio > .container,
+.contactos > .container,
+#Experiencia > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.inicio::before,
+.contactos::before,
+#Experiencia::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-size: cover;
+  background-color: var(--skin-color);
+  background-blend-mode: luminosity;
+}
+
+/* Inicio */
+.inicio {
+  background-image: radial-gradient(circle at 75% 40%, color-mix(in srgb, var(--skin-color) 26%, transparent), transparent 60%);
+}
+
+.inicio::before {
+  background-image: url("../imagenes/fotos/ciber.webp");
+  background-position: center;
+  opacity: 0.3;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 75%);
+  mask-image: linear-gradient(90deg, transparent, #000 75%);
+}
+
+/* Suelo de rejilla en perspectiva */
+.inicio::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 38%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--skin-color) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--skin-color) 45%, transparent) 1px, transparent 1px);
+  background-size: 60px 60px;
+  transform: perspective(400px) rotateX(60deg);
+  transform-origin: bottom;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent);
+  mask-image: linear-gradient(to top, #000, transparent);
+  animation: rejilla-suelo 4s linear infinite;
+}
+
+@keyframes rejilla-suelo {
+  from {
+    background-position-y: 0;
+  }
+  to {
+    background-position-y: 60px;
+  }
+}
+
+/* Contactos */
+.contactos {
+  background-image: none;
+}
+
+.contactos::before {
+  background-image: url("../imagenes/fotos/tierra.webp");
+  opacity: 0.4;
+  background-position: center top;
+}
+
+/* Experiencia */
+#Experiencia::before {
+  background-image: url("../imagenes/fotos/circuito.webp");
+  background-position: center;
+  opacity: 0.07;
+}
+
+body.dark #Experiencia::before {
+  opacity: 0.16;
+}
+
+/* --- 2. Canvas de escena 3D --- */
+.escena {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* --- 3. Inicio visual e iconos flotantes --- */
+/* min-width: 0 deja que el código se desplace dentro de la ventana en móvil */
+.inicio-info,
+.inicio-visual {
+  min-width: 0;
+}
+
+.inicio-visual {
+  position: relative;
+}
+
+.flotante {
+  position: absolute;
+  width: 62px;
+  height: 62px;
+  padding: 14px;
+  background-color: rgba(13, 17, 23, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 0 15px -3px color-mix(in srgb, var(--skin-color) 20%, transparent);
+  animation: flotar 5s ease-in-out infinite alternate;
+  z-index: 3;
+}
+
+@keyframes flotar {
+  from {
+    transform: translateY(-12px);
+  }
+  to {
+    transform: translateY(12px);
+  }
+}
+
+.flotante:nth-of-type(1) {
+  top: -56px;
+  left: -36px;
+  animation-delay: 0s;
+}
+
+.flotante:nth-of-type(2) {
+  top: -52px;
+  right: 40px;
+  animation-delay: -1.25s;
+}
+
+.flotante:nth-of-type(3) {
+  bottom: -50px;
+  left: 50px;
+  animation-delay: -2.5s;
+}
+
+.flotante:nth-of-type(4) {
+  bottom: -44px;
+  right: -16px;
+  animation-delay: -3.75s;
+}
+
+@media (max-width: 900px) {
+  .inicio-visual {
+    margin: 48px 0 24px;
+  }
+  .flotante:nth-of-type(1) {
+    top: -64px;
+    left: 0;
+  }
+  .flotante:nth-of-type(4) {
+    right: 0;
+  }
+}
+
+/* --- 4. Ventana con borde animado luminoso --- */
+@property --angulo {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes girar-angulo {
+  to {
+    --angulo: 360deg;
+  }
+}
+
+.ventana {
+  position: relative;
+  box-shadow: 0 0 35px -5px color-mix(in srgb, var(--skin-color) 40%, transparent), 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+}
+
+.ventana::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--angulo), var(--skin-color), transparent 60%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: girar-angulo 4s linear infinite;
+  z-index: 1;
+}
+
+/* --- 5. Cinta de tecnologías --- */
+.cinta {
+  background-color: var(--tarjeta);
+  border-top: 1px solid var(--borde);
+  border-bottom: 1px solid var(--borde);
+  overflow: hidden;
+  padding: 22px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.cinta-pista {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: cinta-scroll 32s linear infinite;
+}
+
+.cinta:hover .cinta-pista {
+  animation-play-state: paused;
+}
+
+@keyframes cinta-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.cinta-pista span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: 56px;
+  font-weight: 600;
+  color: var(--texto-suave);
+  white-space: nowrap;
+}
+
+/* --- 6. HUD con velo, visor y escaneo --- */
+.hud {
+  position: relative;
+  border-radius: var(--radio);
+  overflow: hidden;
+  border: 1px solid var(--borde);
+}
+
+.hud img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1000 / 720;
+  object-fit: cover;
+  display: block;
+}
+
+.hud::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-color: color-mix(in srgb, var(--skin-color) 22%, transparent);
+  background-image:
+    linear-gradient(var(--skin-color), var(--skin-color)),
+    linear-gradient(var(--skin-color), var(--skin-color)),
+    linear-gradient(var(--skin-color), var(--skin-color)),
+    linear-gradient(var(--skin-color), var(--skin-color)),
+    linear-gradient(var(--skin-color), var(--skin-color)),
+    linear-gradient(var(--skin-color), var(--skin-color)),
+    linear-gradient(var(--skin-color), var(--skin-color)),
+    linear-gradient(var(--skin-color), var(--skin-color));
+  background-position:
+    left 14px top 14px, left 14px top 14px,
+    right 14px top 14px, right 14px top 14px,
+    left 14px bottom 14px, left 14px bottom 14px,
+    right 14px bottom 14px, right 14px bottom 14px;
+  background-size:
+    26px 3px, 3px 26px,
+    26px 3px, 3px 26px,
+    26px 3px, 3px 26px,
+    26px 3px, 3px 26px;
+  background-repeat: no-repeat;
+}
+
+.hud::after {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, transparent calc(100% - 2px), var(--skin-color) 100%);
+  box-shadow: 0 0 12px var(--skin-color);
+  pointer-events: none;
+  z-index: 2;
+  animation: hud-escaneo 4s linear infinite;
+}
+
+@keyframes hud-escaneo {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+.hud figcaption {
+  position: absolute;
+  left: 28px;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background-color: rgba(11, 15, 25, 0.75);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border-radius: 9999px;
+  color: #ffffff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 3;
+}
+
+/* --- 7. Tarjetas con foto --- */
+.tarjeta-foto {
+  padding: 0 0 24px;
+  overflow: hidden;
+}
+
+.tarjeta-foto h3,
+.tarjeta-foto p {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.tarjeta-foto .foto {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.tarjeta-foto .foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.tarjeta-foto:hover .foto img {
+  transform: scale(1.08);
+}
+
+.tarjeta-foto .foto::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--skin-color);
+  mix-blend-mode: color;
+  opacity: 0.5;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tarjeta-foto:hover .foto::before {
+  opacity: 0;
+}
+
+.tarjeta-foto .foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 30%, var(--tarjeta) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tarjeta-foto .icono {
+  position: relative;
+  z-index: 1;
+  margin: -26px 0 12px 24px;
+  background-color: var(--tarjeta);
+  border: 1px solid var(--borde);
+}
+
+/* --- 8. Marco de navegador para proyectos --- */
+.navegador {
+  background-color: #0b0f19;
+  align-self: center;
+  margin: 24px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  box-shadow: 0 0 30px -5px color-mix(in srgb, var(--skin-color) 35%, transparent), 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 900px) {
+  .navegador {
+    margin: 16px;
+  }
+}
+
+.navegador-barra {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.navegador-barra span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+.navegador-barra span:nth-child(1) {
+  background-color: #ff5f56;
+}
+
+.navegador-barra span:nth-child(2) {
+  background-color: #ffbd2e;
+}
+
+.navegador-barra span:nth-child(3) {
+  background-color: #27c93f;
+}
+
+.navegador-barra b {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  color: #cbd5e1;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* --- 9. Resplandores hover y chips --- */
+.tarjeta:hover,
+.hito:hover {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--skin-color) 45%, transparent),
+              0 18px 40px -12px color-mix(in srgb, var(--skin-color) 30%, transparent);
+}
+
+.lista-tech img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+/* Los logos azul oscuro (Java, MySQL) se pierden sobre fondo oscuro */
+.flotante,
+body.dark .lista-tech img,
+body.dark .cinta img {
+  filter: brightness(1.35);
+}
+
+/* --- 10. Barra de progreso de lectura --- */
+@supports (animation-timeline: scroll(root)) {
+  .cabecera::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--skin-color), color-mix(in srgb, var(--skin-color) 60%, white));
+    transform-origin: left;
+    transform: scaleX(0);
+    animation: progreso-lectura linear;
+    animation-timeline: scroll(root);
+    z-index: 100;
+  }
+
+  @keyframes progreso-lectura {
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
+/* --- 11. Degradado en títulos de sección --- */
+.section-titulo h2 {
+  background-image: linear-gradient(135deg, var(--texto), var(--skin-text));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  display: inline-block;
+}
+
+.contactos .section-titulo h2 {
+  background-image: linear-gradient(135deg, #ffffff, color-mix(in srgb, var(--skin-color) 60%, white));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* --- 12. Accesibilidad y reducción de movimiento --- */
+@media (prefers-reduced-motion: reduce) {
+  .inicio::after,
+  .flotante,
+  .ventana::before,
+  .cinta-pista,
+  .hud::after,
+  .cabecera::after,
+  .tarjeta-foto .foto img {
+    animation: none !important;
+    transition: none !important;
+  }
+}

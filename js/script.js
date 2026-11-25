@@ -1,129 +1,62 @@
-var typed = new Typed(".typing", {
-    strings: ["Desarrollador Backend", "Desarrollador Frontend", "Soporte Tecnico"],
-    typeSpeed: 100,
-    BlackSpeed: 60,
-    loop: true,
-})
-
-const nav = document.querySelector(".nav"),
-    navList = nav.querySelectorAll("li"),
-    totalNavList = navList.length,
-    allSection = document.querySelectorAll(".section"),
-    totalSection = allSection.length;
-
-for (let i = 0; i < totalNavList; i++) {
-    const a = navList[i].querySelector("a");
-    a.addEventListener("click", function () {
-        for (let i = 0; i < totalSection; i++) {
-            allSection[i].classList.remove("back-section")
-        }
-
-        for (let j = 0; j < totalNavList; j++) {
-            if (navList[j].querySelector("a").classList.contains("active")) {
-                allSection[j].classList.add("back-section");
-            }
-            navList[j].querySelector("a").classList.remove("active")
-        }
-        this.classList.add("active")
-
-        showSection(this);
-
-        if (window.innerWidth < 1250) {
-            menuSectionTogglerBtn();
-        }
-    })
-}
-function showSection(element) {
-    for (let i = 0; i < totalSection; i++) {
-        allSection[i].classList.remove("active")
-    }
-
-    const target = element.getAttribute("href").split("#")[1];
-    document.querySelector("#" + target).classList.add("active");
-}
-
-const navTogglerBtn = document.querySelector(".nav-toggler"),
-    menu = document.querySelector(".menu");
-navTogglerBtn.addEventListener("click", () => {
-    menuSectionTogglerBtn();
-})
-function menuSectionTogglerBtn() {
-    menu.classList.toggle("open");
-    navTogglerBtn.classList.toggle("open");
-    for (let i = 0; i < totalSection; i++) {
-        allSection[i].classList.toggle("open")
-    }
-}
-
-document.addEventListener("DOMContentLoaded", function (event) {
-    let circle = document.querySelectorAll('.circle');
-    circle.forEach(function (progress) {
-        let degree = 0;
-        var targetDegree = parseInt(progress.getAttribute('data-degree'));
-        let color = progress.getAttribute('data-color');
-        let number = progress.querySelector('.number');
-        let name = progress.querySelector('.name');
-
-        var interval = setInterval(function () {
-            degree += 1;
-            if (degree > targetDegree) {
-                clearInterval(interval);
-                return
-            }
-            progress.style.background = `conic-gradient(${color} ${degree}%, #222 0%)`;
-            number.innerHTML = degree + '<span>%</span>';
-            number.style.color = color;
-            name.style.color = color;
-        }, 50)
-    })
-})
-
-const contenedores = document.querySelectorAll('.portafolio-img');
-
-contenedores.forEach((contenedor) => {
-    let currentIndex = 0;
-    const slides = contenedor.querySelectorAll('.slide');
-    const botonAnterior = contenedor.querySelector('.btn-anterior');
-    const botonSiguiente = contenedor.querySelector('.btn-siguiente');
-
-    botonAnterior.addEventListener('click', () => {
-        cambiarSlide(-1);
+// Si el CDN de Typed falla, queda el texto fijo del HTML
+if (window.Typed && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelector(".typing").textContent = "";
+    new Typed(".typing", {
+        strings: ["Desarrollador Backend", "Desarrollador Frontend", "Soporte Técnico"],
+        typeSpeed: 100,
+        backSpeed: 60,
+        loop: true,
     });
+}
 
-    botonSiguiente.addEventListener('click', () => {
-        cambiarSlide(1);
+// Menú en pantallas pequeñas
+const menu = document.querySelector(".menu"),
+    navToggler = document.querySelector(".nav-toggler"),
+    navLinks = document.querySelectorAll(".nav a");
+
+function alternarMenu(abrir) {
+    menu.classList.toggle("open", abrir);
+    navToggler.setAttribute("aria-expanded", abrir);
+    navToggler.setAttribute("aria-label", abrir ? "Cerrar menú" : "Abrir menú");
+    navToggler.querySelector("i").classList.toggle("fa-bars", !abrir);
+    navToggler.querySelector("i").classList.toggle("fa-xmark", abrir);
+}
+
+navToggler.addEventListener("click", () => alternarMenu(!menu.classList.contains("open")));
+menu.addEventListener("click", (e) => {
+    if (e.target.closest("a")) alternarMenu(false);
+});
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") alternarMenu(false);
+});
+
+// Marca en el menú la sección que cruza el centro de la pantalla
+const observador = new IntersectionObserver((entradas) => {
+    const visible = entradas.find((e) => e.isIntersecting);
+    if (!visible) return;
+    navLinks.forEach((a) => {
+        if (a.hash === "#" + visible.target.id) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
     });
+}, { rootMargin: "-50% 0px -50% 0px" });
+document.querySelectorAll("main > section").forEach((s) => observador.observe(s));
 
-    function mostrarSlide(index) {
-        // Activamos la animación de oscurecimiento que creamos antes
-        contenedor.classList.add('cambiando');
-
-        const slideActivo = contenedor.querySelector('.slide.activo');
-        if (slideActivo) {
-            slideActivo.classList.remove('activo');
-        }
-
-        // Lógica de límites
-        if (index >= slides.length) {
-            currentIndex = 0;
-        } else if (index < 0) {
-            currentIndex = slides.length - 1;
-        } else {
-            currentIndex = index;
-        }
-
-        // Activamos el nuevo slide
-        if (slides[currentIndex]) {
-            slides[currentIndex].classList.add('activo');
-        }
-
-        // Limpiamos la animación de oscurecimiento
-        setTimeout(() => {
-            contenedor.classList.remove('cambiando');
-        }, 600);
-    }
+// Carrusel de cada proyecto
+document.querySelectorAll(".portafolio-img").forEach((contenedor) => {
+    const slides = contenedor.querySelectorAll(".slide");
+    let actual = 0;
 
     function cambiarSlide(direccion) {
-        mostrarSlide(currentIndex + direccion);
+        slides[actual].classList.remove("activo");
+        actual = (actual + direccion + slides.length) % slides.length;
+        slides[actual].classList.add("activo");
     }
+
+    contenedor.querySelector(".btn-anterior").addEventListener("click", () => cambiarSlide(-1));
+    contenedor.querySelector(".btn-siguiente").addEventListener("click", () => cambiarSlide(1));
 });
+
+// Inclinación 3D solo con ratón; en táctil estorba al desplazarse
+if (window.VanillaTilt && matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+    VanillaTilt.init(document.querySelectorAll(".ventana, .hud"), { max: 8, speed: 600, glare: true, "max-glare": 0.15 });
+}
