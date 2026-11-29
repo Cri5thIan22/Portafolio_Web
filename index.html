@@ -162,15 +162,15 @@
                         <h3 class="columna-titulo"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Experiencia</h3>
                         <ol class="linea">
                             <li class="hito actual">
-                                <p class="hito-fecha"><i class="fa-solid fa-calendar" aria-hidden="true"></i> 09/2026 - Actualidad</p>
-                                <h4>Desarrollador Web</h4>
-                                <p>Desarrollo y mantenimiento del sistema web interno de la empresa <span>COMFUTURA</span></p>
-                                <ul class="lista-tech"><li><img src="imagenes/tech/java.svg" alt="" width="20" height="20">Java</li><li><img src="imagenes/tech/spring.svg" alt="" width="20" height="20">Spring Boot</li><li><img src="imagenes/tech/angular.svg" alt="" width="20" height="20">Angular</li></ul>
+                                <p class="hito-fecha"><i class="fa-solid fa-calendar" aria-hidden="true"></i> 07/2026 - Actualidad</p>
+                                <h4>Desarrollador Full Stack</h4>
+                                <p>Backend del área de Logística (almacén y pedidos) y portal de RRHH completo (requerimiento de personal, Feedback GROW) en <span>COMFUTURA</span></p>
+                                <ul class="lista-tech"><li><img src="imagenes/tech/java.svg" alt="" width="20" height="20">Java</li><li><img src="imagenes/tech/spring.svg" alt="" width="20" height="20">Spring Boot</li><li><img src="imagenes/tech/angular.svg" alt="" width="20" height="20">Angular</li><li><img src="imagenes/tech/mysql.svg" alt="" width="20" height="20">MySQL</li></ul>
                             </li>
                             <li class="hito">
                                 <p class="hito-fecha"><i class="fa-solid fa-calendar" aria-hidden="true"></i> 11/2025 - 05/2026</p>
                                 <h4>Auxiliar de Sistemas</h4>
-                                <p>Realicé soporte técnico a los equipos, configuración de routers e instalación de cámaras en la empresa de transportes <span>ETUL4 SA</span></p>
+                                <p>Soporte técnico, armado de PCs, cableado y configuración de routers y switches en la empresa de transportes <span>ETUL4 SA</span></p>
                             </li>
                         </ol>
                     </div>
@@ -267,29 +267,36 @@
                     <p class="etiqueta">Portafolio</p>
                     <h2>Proyectos realizados</h2>
                 </div>
+                <div class="rejilla-proyectos">
+                <!-- Para mostrar "Ver en producción", pon la URL en el href de .btn-demo (vacío = oculto) -->
                 <article class="proyecto">
-                    <div class="navegador">
-                    <div class="navegador-barra" aria-hidden="true"><span></span><span></span><span></span><b>Tienda de Juguetes</b></div>
-                    <div class="portafolio-img">
-                        <img src="imagenes/jugueteria_1.png" class="slide activo" alt="Tienda de Juguetes: captura 1 de 4">
-                        <img src="imagenes/jugueteria_2.png" class="slide" alt="Tienda de Juguetes: captura 2 de 4" loading="lazy">
-                        <img src="imagenes/jugueteria_3.png" class="slide" alt="Tienda de Juguetes: captura 3 de 4" loading="lazy">
-                        <img src="imagenes/jugueteria_4.png" class="slide" alt="Tienda de Juguetes: captura 4 de 4" loading="lazy">
-                        <button type="button" class="btn-nav prev btn-anterior"
-                            aria-label="Imagen anterior"><i class="fa-solid fa-angle-left"
-                                aria-hidden="true"></i></button>
-                        <button type="button" class="btn-nav next btn-siguiente"
-                            aria-label="Imagen siguiente"><i class="fa-solid fa-angle-right"
-                                aria-hidden="true"></i></button>
-                    </div>
-                    </div>
-                    <div class="proyecto-info">
-                        <h3 class="titulo-proyecto">Tienda de Juguetes</h3>
-                        <p>Aplicación web para una tienda de juguetes que permite gestionar el inventario de productos y crear pedidos. Usé el framework Spring Boot de Java, conectado directamente a una base de datos MySQL.</p>
-                        <ul class="lista-tech"><li><img src="imagenes/tech/html5.svg" alt="" width="20" height="20">HTML</li><li><img src="imagenes/tech/css3.svg" alt="" width="20" height="20">CSS</li><li><img src="imagenes/tech/javascript.svg" alt="" width="20" height="20">JavaScript</li><li><img src="imagenes/tech/spring.svg" alt="" width="20" height="20">Spring Boot</li><li><img src="imagenes/tech/mysql.svg" alt="" width="20" height="20">MySQL</li></ul>
-                        <a href="https://github.com/Cri5thIan22/Tienda_Juguetes" target="_blank" rel="noopener" class="btn btn-borde"><i class="fa-brands fa-github" aria-hidden="true"></i> Ver repositorio</a>
+                    <h3 class="titulo-proyecto">E-commerce ViCkY</h3>
+                    <p>Tienda en línea de moda: productos con variantes de talla y color, códigos de barras, stock y pedidos, con login por roles.</p>
+                    <ul class="lista-tech"><li><img src="imagenes/tech/java.svg" alt="" width="20" height="20">Java 21</li><li><img src="imagenes/tech/spring.svg" alt="" width="20" height="20">Spring Boot</li><li>Spring Security</li><li>JWT</li><li>Redis</li><li><img src="imagenes/tech/postgresql.svg" alt="" width="20" height="20">PostgreSQL</li><li><i class="fa-brands fa-react" aria-hidden="true"></i>React</li><li>TypeScript</li><li>Cloudinary</li></ul>
+                    <div class="proyecto-links">
+                        <a href="https://github.com/CristhianUser/Eccomerce---ViCkY" target="_blank" rel="noopener" class="btn btn-borde"><i class="fa-brands fa-github" aria-hidden="true"></i> Repositorio</a>
+                        <a href="" target="_blank" rel="noopener" class="btn btn-demo"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Ver en producción</a>
                     </div>
                 </article>
+                <article class="proyecto">
+                    <h3 class="titulo-proyecto">API de Seguridad y Caché</h3>
+                    <p>API REST con autenticación por tokens JWT, permisos por rol y caché en Redis para responder más rápido.</p>
+                    <ul class="lista-tech"><li><img src="imagenes/tech/java.svg" alt="" width="20" height="20">Java 21</li><li><img src="imagenes/tech/spring.svg" alt="" width="20" height="20">Spring Boot</li><li>Spring Security</li><li>JWT</li><li>Redis</li><li><img src="imagenes/tech/postgresql.svg" alt="" width="20" height="20">PostgreSQL</li></ul>
+                    <div class="proyecto-links">
+                        <a href="https://github.com/CristhianUser/security_and_cache" target="_blank" rel="noopener" class="btn btn-borde"><i class="fa-brands fa-github" aria-hidden="true"></i> Repositorio</a>
+                        <a href="" target="_blank" rel="noopener" class="btn btn-demo"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Ver en producción</a>
+                    </div>
+                </article>
+                <article class="proyecto">
+                    <h3 class="titulo-proyecto">App Compartamos</h3>
+                    <p>App móvil con inicio de sesión seguro conectada a su propia API con JWT.</p>
+                    <ul class="lista-tech"><li><i class="fa-brands fa-react" aria-hidden="true"></i>React Native</li><li>Expo</li><li>TypeScript</li><li><img src="imagenes/tech/spring.svg" alt="" width="20" height="20">Spring Boot</li><li>JWT</li><li>Redis</li><li><img src="imagenes/tech/postgresql.svg" alt="" width="20" height="20">PostgreSQL</li></ul>
+                    <div class="proyecto-links">
+                        <a href="https://github.com/CristhianUser/app-compartamos" target="_blank" rel="noopener" class="btn btn-borde"><i class="fa-brands fa-github" aria-hidden="true"></i> Repositorio</a>
+                        <a href="" target="_blank" rel="noopener" class="btn btn-demo"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Ver en producción</a>
+                    </div>
+                </article>
+                </div>
             </div>
         </section>
 

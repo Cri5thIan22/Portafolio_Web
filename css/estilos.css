@@ -768,100 +768,48 @@ body.dark {
 }
 
 /* --- 10. Sección Proyectos --- */
-.proyecto {
+.rejilla-proyectos {
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  overflow: hidden;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 24px;
 }
 
-.portafolio-img {
-  position: relative;
-  aspect-ratio: 2.17 / 1;
-  align-self: center;
-  width: 100%;
-  overflow: hidden;
-  background-color: #0b0f19;
-}
-
-.portafolio-img .slide {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-}
-
-.portafolio-img .slide.activo {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.portafolio-img .btn-nav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
-  min-height: 44px;
-  border-radius: 50%;
-  background-color: rgba(11, 15, 25, 0.75);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 2;
-  font-size: 1.1rem;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-
-.portafolio-img .btn-nav:hover {
-  background-color: var(--skin-color);
-  border-color: var(--skin-color);
-  transform: translateY(-50%) scale(1.08);
-}
-
-.portafolio-img .prev,
-.portafolio-img .btn-anterior {
-  left: 12px;
-}
-
-.portafolio-img .next,
-.portafolio-img .btn-siguiente {
-  right: 12px;
-}
-
-.proyecto-info {
-  padding: 36px 32px;
+.proyecto {
+  padding: 28px 24px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 16px;
-  align-self: center;
+  gap: 14px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.proyecto:hover {
+  transform: translateY(-4px);
+  border-color: var(--skin-color);
 }
 
 .titulo-proyecto {
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   font-weight: 700;
   color: var(--texto);
 }
 
-.proyecto-info p {
+.proyecto p {
   color: var(--texto-suave);
   font-size: 0.95rem;
   line-height: 1.6;
 }
 
-.proyecto-info .btn {
-  align-self: flex-start;
-  width: fit-content;
-  margin-top: 8px;
+.proyecto-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+/* Sin URL de producción el botón no se muestra */
+.btn-demo[href=""] {
+  display: none;
 }
 
 /* --- 11. Sección Contactos --- */
@@ -1177,7 +1125,7 @@ button:not(.s-icon):not([data-color]),
     gap: 48px;
   }
 
-  .personal, .trayectoria, .rejilla-3, .proyecto {
+  .personal, .trayectoria, .rejilla-3 {
     grid-template-columns: 1fr;
   }
 

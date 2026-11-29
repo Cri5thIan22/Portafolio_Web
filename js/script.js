@@ -41,21 +41,6 @@ const observador = new IntersectionObserver((entradas) => {
 }, { rootMargin: "-50% 0px -50% 0px" });
 document.querySelectorAll("main > section").forEach((s) => observador.observe(s));
 
-// Carrusel de cada proyecto
-document.querySelectorAll(".portafolio-img").forEach((contenedor) => {
-    const slides = contenedor.querySelectorAll(".slide");
-    let actual = 0;
-
-    function cambiarSlide(direccion) {
-        slides[actual].classList.remove("activo");
-        actual = (actual + direccion + slides.length) % slides.length;
-        slides[actual].classList.add("activo");
-    }
-
-    contenedor.querySelector(".btn-anterior").addEventListener("click", () => cambiarSlide(-1));
-    contenedor.querySelector(".btn-siguiente").addEventListener("click", () => cambiarSlide(1));
-});
-
 // Inclinación 3D solo con ratón; en táctil estorba al desplazarse
 if (window.VanillaTilt && matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
     VanillaTilt.init(document.querySelectorAll(".ventana, .hud"), { max: 8, speed: 600, glare: true, "max-glare": 0.15 });
