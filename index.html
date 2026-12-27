@@ -325,12 +325,11 @@
                             <li><span class="icono"><i class="fa-brands fa-github" aria-hidden="true"></i></span><div><h4>GitHub</h4><a href="https://github.com/Cri5thIan22" target="_blank" rel="noopener">Cri5thIan22</a></div></li>
                         </ul>
                     </div>
-                    <form class="contacto-form" action="https://formsubmit.co/cristhiansistemas0@gmail.com" method="POST">
+                    <form class="contacto-form" name="contacto" action="/" method="POST" data-netlify="true" netlify-honeypot="bot-field">
                         <div class="navegador-barra form-barra" aria-hidden="true"><span></span><span></span><span></span><b>~/contacto/nuevo-mensaje</b></div>
-                        <input type="hidden" name="_subject" value="Nuevo mensaje desde el portafolio">
-                        <input type="hidden" name="_template" value="table">
-                        <input type="hidden" name="_captcha" value="false">
-                        <input type="text" name="_honey" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        <input type="hidden" name="form-name" value="contacto">
+                        <input type="hidden" name="subject" value="Nuevo mensaje desde el portafolio">
+                        <input type="text" name="bot-field" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
                         <div class="form-item">
                             <div class="form-group">
                                 <input type="text" autocomplete="given-name" required id="name" name="nombre" placeholder=" ">

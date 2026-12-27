@@ -51,7 +51,7 @@ if (window.Lenis && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     new Lenis({ autoRaf: true, anchors: true, allowNestedScroll: true });
 }
 
-// Envío del formulario por AJAX (FormSubmit) sin salir de la página
+// Envío del formulario por AJAX a Netlify Forms sin salir de la página
 const formulario = document.querySelector(".contacto-form"),
     estadoForm = formulario.querySelector(".form-estado"),
     botonEnviar = formulario.querySelector('button[type="submit"]');
@@ -67,18 +67,14 @@ formulario.addEventListener("submit", async (e) => {
     formulario.classList.add("enviando");
     mostrarEstado("Enviando mensaje...");
     try {
-        const respuesta = await fetch(formulario.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
+        // Netlify Forms solo acepta datos url-encoded, no JSON
+        const respuesta = await fetch("/", {
             method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify(Object.fromEntries(new FormData(formulario))),
-            signal: AbortSignal.timeout(20000), // sin esto el botón queda "Enviando..." para siempre si FormSubmit no responde
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams(new FormData(formulario)).toString(),
+            signal: AbortSignal.timeout(20000), // sin esto el botón queda "Enviando..." para siempre si no hay respuesta
         });
-        const datos = await respuesta.json();
-        if (/activat/i.test(datos.message || "")) {
-            mostrarEstado("Formulario pendiente de activación: revisa el correo de FormSubmit.", "error");
-            return;
-        }
-        if (!respuesta.ok || String(datos.success) !== "true") throw new Error(datos.message);
+        if (!respuesta.ok) throw new Error(respuesta.status);
         formulario.reset();
         mostrarEstado("¡Mensaje enviado! Te responderé pronto.", "ok");
     } catch {
