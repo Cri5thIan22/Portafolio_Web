@@ -71,8 +71,13 @@ formulario.addEventListener("submit", async (e) => {
             method: "POST",
             headers: { "Content-Type": "application/json", Accept: "application/json" },
             body: JSON.stringify(Object.fromEntries(new FormData(formulario))),
+            signal: AbortSignal.timeout(20000), // sin esto el botón queda "Enviando..." para siempre si FormSubmit no responde
         });
         const datos = await respuesta.json();
+        if (/activat/i.test(datos.message || "")) {
+            mostrarEstado("Formulario pendiente de activación: revisa el correo de FormSubmit.", "error");
+            return;
+        }
         if (!respuesta.ok || String(datos.success) !== "true") throw new Error(datos.message);
         formulario.reset();
         mostrarEstado("¡Mensaje enviado! Te responderé pronto.", "ok");
