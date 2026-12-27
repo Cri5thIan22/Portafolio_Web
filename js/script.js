@@ -45,3 +45,41 @@ document.querySelectorAll("main > section").forEach((s) => observador.observe(s)
 if (window.VanillaTilt && matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
     VanillaTilt.init(document.querySelectorAll(".ventana, .hud"), { max: 8, speed: 600, glare: true, "max-glare": 0.15 });
 }
+
+// Desplazamiento suave con inercia; las anclas respetan el scroll-padding-top del CSS
+if (window.Lenis && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    new Lenis({ autoRaf: true, anchors: true, allowNestedScroll: true });
+}
+
+// Envío del formulario por AJAX (FormSubmit) sin salir de la página
+const formulario = document.querySelector(".contacto-form"),
+    estadoForm = formulario.querySelector(".form-estado"),
+    botonEnviar = formulario.querySelector('button[type="submit"]');
+
+function mostrarEstado(texto, tipo = "") {
+    estadoForm.textContent = texto;
+    estadoForm.className = "form-estado " + tipo;
+}
+
+formulario.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    botonEnviar.disabled = true;
+    formulario.classList.add("enviando");
+    mostrarEstado("Enviando mensaje...");
+    try {
+        const respuesta = await fetch(formulario.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(Object.fromEntries(new FormData(formulario))),
+        });
+        const datos = await respuesta.json();
+        if (!respuesta.ok || String(datos.success) !== "true") throw new Error(datos.message);
+        formulario.reset();
+        mostrarEstado("¡Mensaje enviado! Te responderé pronto.", "ok");
+    } catch {
+        mostrarEstado("No se pudo enviar. Escríbeme a cristhiansistemas0@gmail.com", "error");
+    } finally {
+        botonEnviar.disabled = false;
+        formulario.classList.remove("enviando");
+    }
+});
