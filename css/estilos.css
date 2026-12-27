@@ -232,7 +232,7 @@ body.dark {
 }
 
 /* Iconos temáticos */
-.logo span, .datos dt i, .columna-titulo i, .hito-fecha i,
+.datos dt i, .columna-titulo i, .hito-fecha i,
 .lista-tech li i, .form-group label i, .pie a i {
   color: var(--skin-text);
 }
@@ -256,10 +256,46 @@ body.dark {
 }
 
 .logo {
-  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--texto);
+  flex-shrink: 0;
+}
+
+.logo-icono {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--skin-color), color-mix(in srgb, var(--skin-color) 55%, #0b0f19));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--skin-color) 45%, transparent);
+  transition: transform 0.3s ease;
+}
+
+.logo:hover .logo-icono {
+  transform: rotate(-8deg) scale(1.05);
+}
+
+.logo-texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--texto-suave);
+}
+
+.logo-texto b {
+  font-size: 1rem;
   font-weight: 700;
   color: var(--texto);
-  letter-spacing: -0.5px;
+  letter-spacing: -0.2px;
 }
 
 .menu {
@@ -269,42 +305,33 @@ body.dark {
 .nav {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--texto) 5%, transparent);
+  border: 1px solid var(--borde);
 }
 
 .nav a {
-  position: relative;
   display: inline-block;
-  padding: 8px 2px;
+  padding: 7px 14px;
+  border-radius: 999px;
   color: var(--texto-suave);
   font-weight: 500;
-  font-size: 0.95rem;
-  transition: color 0.25s ease;
+  font-size: 0.9rem;
+  transition: color 0.25s ease, background-color 0.25s ease;
 }
 
-.nav a::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background-color: var(--skin-color);
-  border-radius: 2px;
-  transition: width 0.3s ease;
-}
-
-.nav a:hover, .nav a[aria-current="true"] {
+.nav a:hover {
   color: var(--texto);
-}
-
-.nav a:hover::after, .nav a[aria-current="true"]::after {
-  width: 100%;
+  background-color: color-mix(in srgb, var(--texto) 7%, transparent);
 }
 
 .nav a[aria-current="true"] {
   color: var(--skin-text);
   font-weight: 600;
+  background-color: color-mix(in srgb, var(--skin-color) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--skin-color) 35%, transparent);
 }
 
 .style-switch {
@@ -1099,6 +1126,10 @@ button:not(.s-icon):not([data-color]),
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
   }
 
   .nav a {
@@ -1110,9 +1141,6 @@ button:not(.s-icon):not([data-color]),
     background-color: color-mix(in srgb, var(--skin-color) 10%, transparent);
   }
 
-  .nav a::after {
-    display: none;
-  }
 
   .rejilla-4 {
     grid-template-columns: repeat(2, 1fr);
@@ -1153,6 +1181,20 @@ button:not(.s-icon):not([data-color]),
 }
 
 @media (max-width: 480px) {
+  .logo-icono {
+    width: 34px;
+    height: 34px;
+    font-size: 0.75rem;
+  }
+
+  .logo-texto {
+    font-size: 0.72rem;
+  }
+
+  .logo-texto b {
+    font-size: 0.88rem;
+  }
+
   .datos {
     grid-template-columns: 1fr;
   }
